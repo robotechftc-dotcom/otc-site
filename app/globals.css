@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Identidade Robotech FTC 26914 — paleta oficial (60% neutros · 25% vermelho · 10% azul · 5% ouro) */
+@theme {
+  --color-pista: #050507;
+  --color-grafite: #12131a;
+  --color-aco: #2a2d3a;
+  --color-nevoa: #9aa0b4;
+  --color-meia-noite: #00123f;
+  --color-escudo: #003296;
+  --color-eletrico: #3d74ff;
+  --color-azul-texto: #8db0ff;
+  --color-bordo: #3a0006;
+  --color-vinho: #8a0000;
+  --color-vermelho: #be0000;
+  --color-vermelho-brilho: #ff2330;
+  --color-vermelho-texto: #ff3a44;
+  --color-ouro: #f2bb14;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-marca: var(--font-montserrat), var(--font-inter), sans-serif;
+  --font-impacto: var(--font-anton), Impact, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-robotech: var(--font-robotech-gp), var(--font-montserrat), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-pista);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco sempre visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 2px solid var(--color-eletrico);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-vermelho);
+  color: #fff;
+}
+
+/* Colmeia (hive) sutil para fundos */
+.fundo-colmeia {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 56 16v33L28 65 0 49V16zM28 65v32' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 97px;
+}
+
+/* Dois brilhos difusos: vermelho num canto, azul no oposto */
+.brilhos {
+  background:
+    radial-gradient(60% 70% at 0% 0%, rgb(190 0 0 / 0.28), transparent 60%),
+    radial-gradient(55% 65% at 100% 100%, rgb(0 50 150 / 0.35), transparent 60%);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
